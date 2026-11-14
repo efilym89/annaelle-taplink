@@ -943,17 +943,13 @@
         data-ae-name="Annaelle, ул. Шота Руставели д. 33"
       >Открыть выбранный адрес в Яндекс Картах</a>
 
-      <section class="ae-legal" id="legal-details" aria-labelledby="ae-legal-title">
+      <section class="ae-legal" id="legal-details" aria-labelledby="ae-legal-title" aria-live="polite" aria-atomic="true">
         <p class="ae-legal-kicker">Юридическая информация</p>
-        <h3 class="ae-legal-name" id="ae-legal-title">ИП JUKOVA ANNA ALEKSEYEVNA</h3>
+        <h3 class="ae-legal-name" id="ae-legal-title">ИП ORLOV OLEG SERGEEVICH</h3>
         <dl class="ae-legal-list">
           <div>
-            <dt>Регистрация</dt>
-            <dd>№ 7265086 от 11.11.2025</dd>
-          </div>
-          <div>
             <dt>Место деятельности</dt>
-            <dd>Ташкент, Узбекистан</dd>
+            <dd data-ae-legal-address>Ташкент, ул. Шота Руставели, 33</dd>
           </div>
           <div>
             <dt>Телефон</dt>
@@ -1190,9 +1186,33 @@
       var map = root.querySelector("#ae-studio-map");
       var mapLink = root.querySelector("[data-ae-map-link]");
       var tabs = root.querySelectorAll("[data-ae-location]");
+      var legalName = root.querySelector("#ae-legal-title");
+      var legalAddress = root.querySelector("[data-ae-legal-address]");
+      var branchLegalDetails = {
+        shota: {
+          name: "ИП ORLOV OLEG SERGEEVICH",
+          address: "Ташкент, ул. Шота Руставели, 33"
+        },
+        karasu: {
+          name: "ИП YATSKOV NIKOLAY IGOREVICH",
+          address: "Ташкент, ул. Карасу, 31"
+        }
+      };
+
+      function updateLegalDetails(tab) {
+        var details = branchLegalDetails[tab.getAttribute("data-ae-location")];
+        if (!details) return;
+        if (legalName) legalName.textContent = details.name;
+        if (legalAddress) legalAddress.textContent = details.address;
+      }
+
+      var selectedTab = root.querySelector('[data-ae-location][aria-selected="true"]') || tabs[0];
+      if (selectedTab) updateLegalDetails(selectedTab);
 
       Array.prototype.forEach.call(tabs, function (tab) {
         tab.addEventListener("click", function () {
+          updateLegalDetails(tab);
+
           Array.prototype.forEach.call(tabs, function (item) {
             var selected = item === tab;
             item.classList.toggle("is-active", selected);
