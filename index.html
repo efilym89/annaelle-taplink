@@ -359,6 +359,16 @@
     font-weight: 500;
   }
 
+  #annaelle-t123 .ae-petal-upcoming {
+    --ae-button-background: var(--ae-rose-soft);
+    --ae-button-foreground: var(--ae-ink);
+    pointer-events: none;
+  }
+
+  #annaelle-t123 .ae-petal-upcoming small {
+    font-size: 0.85em;
+  }
+
   #annaelle-t123 [data-ae-phone].is-phone-confirmed {
     --ae-button-background: rgba(183, 122, 136, 0.92);
     --ae-button-foreground: #fff;
@@ -871,6 +881,10 @@
           data-ae-name="Annaelle, ул. Карасу д. 31"
           aria-label="ул. Карасу д. 31, открыть в Яндекс Картах"
         ><span>ул. Карасу д. 31</span></a>
+
+        <div class="ae-petal ae-petal-address ae-petal-upcoming" style="--ae-order: 2">
+          <span>ул. Шахрисабз, 3<br><small>(скоро открытие)</small></span>
+        </div>
       </div>
     </section>
 
